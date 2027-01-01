@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>第 96 層 未完成測試版</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:10px;padding:24px;background:#fff3e2;color:#2c1a20;font:16px/1.7 system-ui,"Microsoft JhengHei",sans-serif;max-width:36em;margin:auto}h1{margin:0;font-size:28px}p{margin:0}a{color:#b3202f}</style>
+<h1>第 96 層：晨階雲庭與紅玉礦脈</h1>
+<p><b>這是未完成的測試版</b>，只用來找問題，內容隨時會改或移除。本層由 AI 協助製作，尚未經人工審校。</p>
+<p id="state" role="status">正在準備檔案，大約 7 MB…</p>
+<p>非營利同人創作，屬於 <a href="https://github.com/waterdolphinkiller/sao-100-floors">SAO 100 Floors 百層共創計畫</a>。共用系統、角色模型與音效來自該專案的貢獻者。程式碼採 MIT，創作內容採 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a>。</p>
+<script>
+(async () => {
+  const say = t => { document.getElementById('state').textContent = t; };
+  try {
+    if (!navigator.serviceWorker) throw new Error('這個瀏覽器不支援，請換一個或關掉無痕模式');
+    await navigator.serviceWorker.register('./sw.js'); await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+    location.replace('./demos/floor-096/' + location.search);
+  } catch (e) { say('開不起來：' + e.message); }
+})();
+</script>
+</html>
