@@ -1,5 +1,5 @@
 // Serves the game from one packed file, so that this test repository stays small. MIT.
-const PACK = 'upload-b0a135a305778694.gz', CACHE = 'floor-096-' + PACK, ROOT = new URL('./', self.location).href;
+const PACK = 'upload-69da396454d4e4b7.gz', CACHE = 'floor-096-' + PACK, ROOT = new URL('./', self.location).href;
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', ogg: 'audio/ogg', glb: 'model/gltf-binary' };
 async function unpack() {
   const packed = await fetch(ROOT + PACK, { cache: 'no-cache' });
