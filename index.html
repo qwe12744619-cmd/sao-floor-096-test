@@ -11,7 +11,7 @@
   const say = t => { document.getElementById('state').textContent = t; };
   try {
     if (!navigator.serviceWorker) throw new Error('這個瀏覽器不支援，請換一個或關掉無痕模式');
-    await navigator.serviceWorker.register('./sw.js'); await navigator.serviceWorker.ready;
+    const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }); await reg.update().catch(() => {}); const next = reg.installing ?? reg.waiting; if (next && next.state !== 'activated') await new Promise(r => next.addEventListener('statechange', () => { if (/activated|redundant/.test(next.state)) r(); })); await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
     location.replace('./demos/floor-096/' + location.search);
   } catch (e) { say('開不起來：' + e.message); }
